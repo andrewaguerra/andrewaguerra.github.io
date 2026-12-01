@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { site } from '../site';
 
 const education = [
 	{
@@ -102,7 +103,10 @@ const skills = [
 		<p class="eyebrow">Resume</p>
 		<div class="heading">
 			<h1 class="section-title">Andrew A. Guerra</h1>
-			<a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>
+			<div class="actions">
+				{site.links.linkedin && <a class="btn" href={site.links.linkedin}>LinkedIn</a>}
+				<a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>
+			</div>
 		</div>
 
 		<section class="block">
@@ -185,6 +189,11 @@ const skills = [
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+	.actions {
+		display: flex;
 		flex-wrap: wrap;
 		gap: 1rem;
 	}

@@ -8,7 +8,7 @@ export const site = {
 		"I'm based in the Los Angeles area and recently graduated from UC Santa Barbara. I want to understand human behavior through an evolutionary lens, using statistics and machine learning engineering to put those ideas to the test.",
 	links: {
 		github: 'https://github.com/andrewaguerra',
-		linkedin: '',
+		linkedin: 'https://www.linkedin.com/in/andrewaguerra/',
 		email: '',
 	},
 };
