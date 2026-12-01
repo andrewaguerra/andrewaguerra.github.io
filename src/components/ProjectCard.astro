@@ -1,0 +1,92 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+	project: CollectionEntry<'projects'>;
+	large?: boolean;
+}
+
+const { project, large = false } = Astro.props;
+const { title, summary, cover, coverAlt, tags, status } = project.data;
+---
+
+<a href={`/projects/${project.id}/`} class:list={['card', { large }]}>
+	<div class="media">
+		<Image src={cover} alt={coverAlt} widths={[480, 800, 1200]} sizes="(min-width: 900px) 60vw, 100vw" />
+	</div>
+	<div class="body">
+		{status === 'in progress' && <span class="eyebrow">In progress</span>}
+		<h3>{title}</h3>
+		<p>{summary}</p>
+		<ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+		<span class="more">Read case study →</span>
+	</div>
+</a>
+
+<style>
+	.card {
+		display: grid;
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		overflow: hidden;
+		text-decoration: none;
+		transition:
+			transform 0.2s ease,
+			border-color 0.2s ease;
+	}
+	.card:hover {
+		transform: translateY(-4px);
+		border-color: var(--accent);
+	}
+	.media {
+		aspect-ratio: 16 / 10;
+		overflow: hidden;
+		background: #1d1a28;
+	}
+	.media img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: center 40%;
+		transition: transform 0.5s ease;
+	}
+	.card:hover .media img {
+		transform: scale(1.04);
+	}
+	.body {
+		padding: 1.6rem;
+		display: grid;
+		gap: 0.8rem;
+		align-content: start;
+	}
+	h3 {
+		font-size: 1.6rem;
+		margin: 0;
+	}
+	p {
+		margin: 0;
+		color: var(--muted);
+	}
+	.more {
+		font-weight: 600;
+		color: var(--accent);
+	}
+	@media (min-width: 900px) {
+		.large {
+			grid-template-columns: 1.4fr 1fr;
+		}
+		.large .media {
+			aspect-ratio: auto;
+			min-height: 420px;
+		}
+		.large .body {
+			padding: 2.4rem;
+			align-content: center;
+		}
+		.large h3 {
+			font-size: 2.3rem;
+		}
+	}
+</style>

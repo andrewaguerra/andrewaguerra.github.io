@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getProjects } from '../projects';
+import { site } from '../site';
+
+const projects = await getProjects();
+const featured = projects.filter((p) => p.data.featured);
+const shown = featured.length ? featured : projects.slice(0, 3);
+---
+
+<Base>
+	<section class="hero container">
+		<p class="eyebrow">Portfolio</p>
+		<h1>
+			Hi, I'm {site.name.split(' ')[0]}.<br />
+			<span class="gradient-text">{site.tagline}</span>
+		</h1>
+		<div class="cta">
+			<a class="btn btn-primary" href="#work">See my work</a>
+			<a class="btn" href="/resume/">Resume</a>
+		</div>
+	</section>
+
+	<section id="work" class="section container">
+		<div class="heading">
+			<h2 class="section-title">Selected work</h2>
+			<a href="/projects/">All projects →</a>
+		</div>
+		<div class="stack">
+			{shown.map((project) => <ProjectCard project={project} large />)}
+		</div>
+	</section>
+
+	<section class="section container about">
+		<h2 class="section-title">About</h2>
+		<p>{site.about}</p>
+	</section>
+</Base>
+
+<style>
+	.hero {
+		padding-block: clamp(5rem, 14vw, 10rem) 2rem;
+	}
+	h1 {
+		font-size: clamp(2.8rem, 8vw, 6.2rem);
+	}
+	.cta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem;
+		margin-top: 2.5rem;
+	}
+	.heading {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		flex-wrap: wrap;
+	}
+	.heading a {
+		color: var(--accent);
+		font-weight: 600;
+		text-decoration: none;
+	}
+	.stack {
+		display: grid;
+		gap: 2rem;
+		margin-top: 1.5rem;
+	}
+	.about p {
+		font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+		line-height: 1.5;
+		color: var(--muted);
+		max-width: 46ch;
+	}
+</style>

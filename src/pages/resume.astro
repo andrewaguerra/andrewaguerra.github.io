@@ -1,0 +1,48 @@
+---
+import { existsSync } from 'node:fs';
+import Base from '../layouts/Base.astro';
+
+const hasPdf = existsSync('public/resume.pdf');
+---
+
+<Base title="Resume" description="Resume and CV.">
+	<section class="section container">
+		<p class="eyebrow">Resume</p>
+		<div class="heading">
+			<h1 class="section-title">Experience &amp; skills</h1>
+			{hasPdf && <a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>}
+		</div>
+		{
+			hasPdf ? (
+				<object class="pdf" data="/resume.pdf" type="application/pdf">
+					<p>
+						Your browser can't display PDFs inline. <a href="/resume.pdf">Open the resume</a>.
+					</p>
+				</object>
+			) : (
+				<p class="empty">Resume coming soon.</p>
+			)
+		}
+	</section>
+</Base>
+
+<style>
+	.heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+	.pdf {
+		width: 100%;
+		height: min(85vh, 1100px);
+		margin-top: 2rem;
+		border-radius: var(--radius);
+		border: 1px solid var(--line);
+		background: #fff;
+	}
+	.empty {
+		color: var(--muted);
+	}
+</style>

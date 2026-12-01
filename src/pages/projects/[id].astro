@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getProjects } from '../../projects';
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { title, summary, cover, coverAlt, tags, status, repo, demo } = project.data;
+const { Content } = await render(project);
+---
+
+<Base title={title} description={summary}>
+	<article>
+		<header class="container head">
+			<a class="back" href="/projects/">← All projects</a>
+			{status === 'in progress' && <p class="eyebrow">In progress</p>}
+			<h1>{title}</h1>
+			<p class="summary">{summary}</p>
+			<ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
+			{
+				(repo || demo) && (
+					<div class="links">
+						{demo && <a class="btn btn-primary" href={demo}>Live demo</a>}
+						{repo && <a class="btn" href={repo}>Source code</a>}
+					</div>
+				)
+			}
+		</header>
+		<div class="container">
+			<Image class="cover" src={cover} alt={coverAlt} widths={[800, 1200, 1600]} sizes="100vw" loading="eager" />
+		</div>
+		<div class="container prose">
+			<Content />
+		</div>
+	</article>
+</Base>
+
+<style>
+	.head {
+		padding-block: clamp(3rem, 8vw, 6rem) 2.5rem;
+		max-width: 900px;
+		margin-inline: auto;
+	}
+	.back {
+		display: inline-block;
+		margin-bottom: 2rem;
+		color: var(--muted);
+		text-decoration: none;
+	}
+	h1 {
+		font-size: clamp(2.6rem, 7vw, 5rem);
+	}
+	.summary {
+		font-size: 1.3rem;
+		color: var(--muted);
+	}
+	.links {
+		display: flex;
+		gap: 0.8rem;
+		margin-top: 1.5rem;
+	}
+	.cover {
+		width: 100%;
+		max-height: 680px;
+		object-fit: cover;
+		border-radius: var(--radius);
+		border: 1px solid var(--line);
+	}
+	.prose {
+		max-width: 760px;
+		margin-inline: auto;
+		padding-top: 3rem;
+	}
+	.prose :global(h2) {
+		font-size: 2rem;
+		margin-top: 2.5em;
+	}
+	.prose :global(p),
+	.prose :global(li) {
+		color: #d6d0e8;
+	}
+	.prose :global(strong) {
+		color: var(--text);
+	}
+	.prose :global(img) {
+		border-radius: 14px;
+		border: 1px solid var(--line);
+		margin-block: 2.5rem;
+	}
+	.prose :global(a) {
+		color: var(--accent);
+	}
+</style>
