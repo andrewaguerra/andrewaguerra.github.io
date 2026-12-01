@@ -6,6 +6,7 @@ coverAlt: Map of Long Beach with purple distance-decay crime clusters near downt
 tags: [Python, Streamlit, GeoPandas, Shapely, Census API, Spatial analysis]
 featured: true
 order: 1
+repo: https://github.com/andrewaguerra/lbc-crime-analysis
 ---
 
 ## The question

@@ -13,6 +13,7 @@ const projects = defineCollection({
 			tags: z.array(z.string()).default([]),
 			status: z.enum(['complete', 'in progress']).default('complete'),
 			featured: z.boolean().default(false),
+			team: z.boolean().default(false),
 			// Lower numbers show first.
 			order: z.number().default(100),
 			repo: z.url().optional(),

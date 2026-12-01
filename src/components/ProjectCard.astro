@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { project, large = false } = Astro.props;
-const { title, summary, cover, coverAlt, tags, status } = project.data;
+const { title, summary, cover, coverAlt, tags, status, team } = project.data;
 ---
 
 <a href={`/projects/${project.id}/`} class:list={['card', { large }]}>
@@ -17,6 +17,7 @@ const { title, summary, cover, coverAlt, tags, status } = project.data;
 	</div>
 	<div class="body">
 		{status === 'in progress' && <span class="eyebrow">In progress</span>}
+		{team && <span class="eyebrow">Team project</span>}
 		<h3>{title}</h3>
 		<p>{summary}</p>
 		<ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>

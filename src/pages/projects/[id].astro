@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { project } = Astro.props;
-const { title, summary, cover, coverAlt, tags, status, repo, demo } = project.data;
+const { title, summary, cover, coverAlt, tags, status, team, repo, demo } = project.data;
 const { Content } = await render(project);
 ---
 
@@ -19,6 +19,7 @@ const { Content } = await render(project);
 		<header class="container head">
 			<a class="back" href="/projects/">← All projects</a>
 			{status === 'in progress' && <p class="eyebrow">In progress</p>}
+			{team && <p class="eyebrow">Team project</p>}
 			<h1>{title}</h1>
 			<p class="summary">{summary}</p>
 			<ul class="tags">{tags.map((tag) => <li>{tag}</li>)}</ul>
@@ -26,7 +27,7 @@ const { Content } = await render(project);
 				(repo || demo) && (
 					<div class="links">
 						{demo && <a class="btn btn-primary" href={demo}>Live demo</a>}
-						{repo && <a class="btn" href={repo}>Source code</a>}
+						{repo && <a class="btn" href={repo}>{team ? 'Team repository' : 'Source code'}</a>}
 					</div>
 				)
 			}
