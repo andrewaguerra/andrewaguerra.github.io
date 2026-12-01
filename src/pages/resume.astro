@@ -1,32 +1,186 @@
 ---
-import { existsSync } from 'node:fs';
 import Base from '../layouts/Base.astro';
 
-const hasPdf = existsSync('public/resume.pdf');
+const education = [
+	{
+		school: 'University of California, Santa Barbara',
+		place: 'Santa Barbara, CA',
+		date: 'June 2026',
+		degree: 'B.S. Statistics & Data Science; B.S. Psychological & Brain Sciences',
+		gpa: '3.56',
+	},
+];
+
+const experience = [
+	{
+		role: 'Student Assistant, Special Collections',
+		org: 'UCSB Library',
+		place: 'Santa Barbara, CA',
+		date: 'Nov 2025 – June 2026',
+		bullets: [
+			'Conducted routine quality-control audits of archival records, resolving discrepancies and documenting corrections to keep database systems accurate and audit ready.',
+			'Built and maintained Excel tracking logs for accession and inventory records, reconciling physical and digital holdings across large record sets.',
+			'Applied structured metadata standards in ArchivesSpace and troubleshot database inconsistencies, enforcing data-entry consistency and documenting repeatable workflows.',
+		],
+	},
+	{
+		role: 'Lead Resident Assistant',
+		org: 'Residential & Community Living',
+		place: 'Santa Barbara, CA',
+		date: 'Aug 2024 – Aug 2026',
+		bullets: [
+			'Supported 115+ residents in a community service setting, coordinating wellness programming and connecting residents to campus and local resources',
+			'Coordinated staffing rotations and on-call coverage for a team of resident assistants; trained staff on protocol, safety procedures, and incident documentation.',
+			'Responded to crises and mediated conflicts while maintaining confidentiality and professional boundaries; documented incidents accurately and escalated per protocol.',
+		],
+	},
+	{
+		role: 'Community Safety Officer',
+		org: 'UC Police Department, UCSB',
+		place: 'Santa Barbara, CA',
+		date: 'Dec 2023 – Dec 2025',
+		bullets: [
+			'Delivered safe escort services for campus community members during night shifts.',
+			'Audited 1,200+ annual registration and impoundment records, verifying accuracy and referential integrity across university dispatch and database systems.',
+			'Logged incidents and coordinated real-time radio communications between field staff, dispatchers, and law enforcement, maintaining clear and concise written records.',
+			'Staffed event coverage, conducting patdowns and crowd control.',
+		],
+	},
+	{
+		role: 'Data Science Capstone Research Intern',
+		org: 'BlueAlpha',
+		place: 'Santa Barbara, CA',
+		date: 'Jan 2026 – June 2026',
+		bullets: [
+			'Performed systematic data quality checks and anomaly detection across multi-channel datasets, surfacing discrepancies and driving root-cause investigations.',
+			'Managed project scope and delivery milestones across a multi-month timeline, collaborating with stakeholders to align outputs with business requirements.',
+		],
+	},
+];
+
+const skills = [
+	{
+		label: 'Data & Reporting',
+		items: [
+			'Excel (advanced: pivot tables, lookups, dashboards)',
+			'SQL',
+			'R',
+			'Python',
+			'SAS',
+			'SPSS',
+			'Git',
+			'data visualization (ggplot2)',
+		],
+	},
+	{
+		label: 'Records & Administration',
+		items: [
+			'ArchivesSpace',
+			'records auditing',
+			'confidential recordkeeping',
+			'training documentation',
+			'Word',
+			'Outlook',
+		],
+	},
+	{
+		label: 'Program Support',
+		items: [
+			'Crisis response, de-escalation',
+			'conflict mediation',
+			'client intake and referral',
+			'front-desk coverage',
+			'culturally sensitive service',
+		],
+	},
+	{ label: 'Languages', items: ['English (Native/Fluent)', 'Spanish (Native/Fluent)'] },
+];
 ---
 
-<Base title="Resume" description="Resume and CV.">
-	<section class="section container">
+<Base title="Resume" description="Resume: education, experience, and skills.">
+	<section class="section container resume">
 		<p class="eyebrow">Resume</p>
 		<div class="heading">
-			<h1 class="section-title">Experience &amp; skills</h1>
-			{hasPdf && <a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>}
+			<h1 class="section-title">Andrew A. Guerra</h1>
+			<a class="btn btn-primary" href="/resume.pdf" download>Download PDF</a>
 		</div>
-		{
-			hasPdf ? (
-				<object class="pdf" data="/resume.pdf" type="application/pdf">
-					<p>
-						Your browser can't display PDFs inline. <a href="/resume.pdf">Open the resume</a>.
-					</p>
-				</object>
-			) : (
-				<p class="empty">Resume coming soon.</p>
-			)
-		}
+
+		<section class="block">
+			<h2>Education</h2>
+			{
+				education.map((e) => (
+					<article class="entry">
+						<div class="entry-head">
+							<h3>{e.school}</h3>
+							<p class="meta">
+								{e.place} · {e.date}
+							</p>
+						</div>
+						<div class="entry-head">
+							<p class="sub">{e.degree}</p>
+							<p class="meta">GPA: {e.gpa}</p>
+						</div>
+					</article>
+				))
+			}
+		</section>
+
+		<section class="block">
+			<h2>Work Experience</h2>
+			{
+				experience.map((job) => (
+					<article class="entry">
+						<div class="entry-head">
+							<h3>
+								{job.role} <span class="org">| {job.org}</span>
+							</h3>
+							<p class="meta">
+								{job.place} · {job.date}
+							</p>
+						</div>
+						<ul>
+							{job.bullets.map((b) => (
+								<li>{b}</li>
+							))}
+						</ul>
+					</article>
+				))
+			}
+		</section>
+
+		<section class="block">
+			<h2>Projects</h2>
+			<p class="projects-link">
+				<a href="/projects/">See my projects →</a>
+			</p>
+		</section>
+
+		<section class="block">
+			<h2>Skills</h2>
+			<dl class="skills">
+				{
+					skills.map((s) => (
+						<div class="skill-row">
+							<dt>{s.label}</dt>
+							<dd>
+								<ul class="tags">
+									{s.items.map((i) => (
+										<li>{i}</li>
+									))}
+								</ul>
+							</dd>
+						</div>
+					))
+				}
+			</dl>
+		</section>
 	</section>
 </Base>
 
 <style>
+	.resume {
+		max-width: 920px;
+	}
 	.heading {
 		display: flex;
 		align-items: center;
@@ -34,15 +188,103 @@ const hasPdf = existsSync('public/resume.pdf');
 		flex-wrap: wrap;
 		gap: 1rem;
 	}
-	.pdf {
-		width: 100%;
-		height: min(85vh, 1100px);
-		margin-top: 2rem;
-		border-radius: var(--radius);
-		border: 1px solid var(--line);
-		background: #fff;
+	.block {
+		margin-top: 3rem;
 	}
-	.empty {
+	.block > h2 {
+		font-size: 1.6rem;
+		color: var(--accent);
+		padding-bottom: 0.5rem;
+		border-bottom: 2px solid var(--line);
+		margin-bottom: 1.25rem;
+	}
+	.entry {
+		background: var(--surface);
+		border: 1px solid var(--line);
+		border-radius: var(--radius);
+		box-shadow: 4px 4px 0 var(--shadow);
+		padding: 1.25rem 1.5rem;
+	}
+	.entry + .entry {
+		margin-top: 1.1rem;
+	}
+	.entry-head {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		column-gap: 1.5rem;
+		row-gap: 0.15rem;
+	}
+	.entry h3 {
+		font-size: 1.25rem;
+		margin: 0;
+	}
+	.org {
 		color: var(--muted);
+		font-weight: 500;
+	}
+	.meta {
+		margin: 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+		white-space: nowrap;
+	}
+	.sub {
+		margin: 0.35rem 0 0;
+	}
+	.entry ul {
+		margin: 0.75rem 0 0;
+		padding-left: 1.2rem;
+	}
+	.entry li {
+		margin-top: 0.4rem;
+	}
+	.entry li::marker {
+		color: var(--accent);
+	}
+	.projects-link {
+		margin: 0;
+		font-family: var(--display);
+		font-size: 1.15rem;
+	}
+	.projects-link a {
+		color: var(--accent);
+		text-decoration: none;
+	}
+	.projects-link a:hover {
+		color: var(--accent-2);
+	}
+	.skills {
+		margin: 0;
+		display: grid;
+		gap: 1.1rem;
+	}
+	.skill-row {
+		display: grid;
+		grid-template-columns: 13rem 1fr;
+		gap: 1rem;
+		align-items: start;
+	}
+	.skill-row dt {
+		font-family: var(--display);
+		font-weight: 600;
+		color: var(--text);
+		padding-top: 0.15rem;
+	}
+	.skill-row dd {
+		margin: 0;
+	}
+	@media (max-width: 640px) {
+		.entry {
+			padding: 1rem 1.1rem;
+		}
+		.meta {
+			white-space: normal;
+		}
+		.skill-row {
+			grid-template-columns: 1fr;
+			gap: 0.4rem;
+		}
 	}
 </style>
